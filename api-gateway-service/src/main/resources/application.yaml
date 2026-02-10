@@ -1,0 +1,28 @@
+# Gateway Server Configuration
+server:
+  port: 8081 # The port where the Gateway will listen for incoming client requests
+
+spring:
+  application:
+    name: API-GATEWAY-SERVICE # The unique identifier for this service in the Eureka Registry
+
+  cloud:
+    gateway:
+      # Spring Cloud Gateway uses WebFlux (Non-blocking) to handle high concurrency
+      server:
+        webflux:
+          routes:
+            # Definition for the 'DEMO-SERVICE' route
+            - id: DEMO-SERVICE
+              # 'lb://' tells the Gateway to use LoadBalancer to find an instance from Eureka
+              uri: lb://DEMO-SERVICE
+              # The Predicate: If the incoming request path starts with /demo/, it matches this route
+              predicates:
+                - Path=/demo/**
+
+# Service Discovery Configuration
+eureka:
+  client:
+    service-url:
+      # The location of the Eureka Server where this Gateway will register itself and fetch other services
+      defaultZone: http://localhost:8761/eureka/

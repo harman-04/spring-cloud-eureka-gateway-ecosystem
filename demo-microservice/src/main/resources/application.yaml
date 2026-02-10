@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: DEMO-SERVICE # The name the Gateway and Eureka use to identify this service.
+
+
+
+eureka:
+  client:
+    service-url:
+      # Allows this service to register its IP and Port with Eureka on startup.
+      defaultZone: http://localhost:8761/eureka/

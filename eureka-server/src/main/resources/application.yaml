@@ -1,0 +1,13 @@
+server:
+  port: 8761 # The standard default port for Eureka Server.
+
+spring:
+  application:
+    name: EUREKA-SERVER # Identifies this service in the logs and registry.
+
+eureka:
+  client:
+    # Since this IS the server, it shouldn't try to register with itself.
+    register-with-eureka: false
+    # The server doesn't need to fetch the registry from elsewhere; it holds it.
+    fetch-registry: false
