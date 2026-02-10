@@ -227,7 +227,8 @@ sequenceDiagram
 
     Note right of Gateway: 4. Final Delivery
     Gateway-->>Client: Return Data
-    deactivate Gateway```
+    deactivate Gateway
+```
 
 ### How to Run and Test It
 
